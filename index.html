@@ -362,7 +362,7 @@ main{position:relative;z-index:1}
   width: 30px;
   min-width: 30px;
 }</style>
-<style id="vv-compat">.vv-arrow{display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex:none;overflow:visible}.arr .vv-arrow{display:block}body{overflow-x:hidden;overflow-x:clip}@supports not (height:100svh){.hero,.ring__st{height:100vh}}@supports not (color:color-mix(in srgb,white,black)){:root{--mut:rgba(237,237,237,.56);--dim:rgba(237,237,237,.34);--line:rgba(237,237,237,.14)}.hdr__in{background:rgba(0,0,0,.92)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}</style></head>
+<style id="vv-compat">.vv-arrow{display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex:none;overflow:visible}.arr .vv-arrow{display:block}body{overflow-x:hidden;overflow-x:clip}@supports not (height:100svh){.hero,.ring__st{height:100vh}}@supports not (color:color-mix(in srgb,white,black)){:root{--mut:rgba(237,237,237,.56);--dim:rgba(237,237,237,.34);--line:rgba(237,237,237,.14)}.hdr__in{background:rgba(0,0,0,.92)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}</style><style>#case-gentle-monster .ci__meta dd,.row[href="c/gentle-monster/index.html"] .c3{text-wrap:balance}#case-gentle-monster .case__hero img{object-position:50% 39%}@media(max-width:640px){#case-gentle-monster .case__title{font-size:11.2vw}}</style></head>
 <body class="is-loading"><script id="vv-recovery">(function(){function unlock(){var b=document.body,l=document.getElementById('loader');if(b)b.classList.remove('is-loading');if(l){l.classList.add('skip');l.style.display='none';}}window.addEventListener('error',function(e){if(e&&e.target&&e.target.tagName==='SCRIPT')unlock();},true);setTimeout(unlock,6500);})();</script>
 
 <div class="loader" id="loader" aria-hidden="true">
@@ -535,6 +535,7 @@ const CASES=[
   idea:'Айдентика, которая не устаревает: гибкая система обновляется вслед за трендами и остаётся узнаваемой',scope:'Стратегия · Айдентика · Сайт · Интерьер',
   cl:'Дизайн-студия',y:'2025',bg:'#FFFFFF',fg:'#0D0802',ac:'#F963C9',light:true,
   cover:{ds:true},gal:['@assets/img/h/ds01-i_n_n0.webp','@assets/img/h/ds01-i_p_24_0.webp'],ring:['@assets/img/h/ds01-i_g1.webp','@assets/img/h/ds01-i_n_n8.webp'],th:'@assets/img/h/ds01-i_p_25_0.webp'},
+ {"id":"gentle-monster","t":"Gentle Monster","dir":"c/gentle-monster/","sub":"Beyond Reality · Концепция рекламной кампании","task":"Разработана концепция рекламной кампании для бренда очков Gentle Monster. Изгиб линзы лёг в основу дизайна оправ, футляров и арт-объектов для бутика.","idea":"Посмотреть на одну и ту же сцену сквозь разные линзы","scope":"Рекламная кампания · Бумажное издание · Арт-объекты · Дизайн очков и футляров","cl":"Авторский концепт","y":"2026","bg":"#300807","fg":"#fff5e9","ac":"#fbbba9","cover":{"img":"@c/gentle-monster/media/14.webp"},"gal":["@c/gentle-monster/media/9.webp","@c/gentle-monster/media/4.webp"],"ring":["@c/gentle-monster/media/14.webp","@c/gentle-monster/media/11.webp"],"th":"@c/gentle-monster/media/4.webp"},
  {id:'viv',t:'V.iv',dir:'c/viv/',sub:'Бренд товаров для дома и ухода за собой',
   task:'Премиальный бренд товаров для дома и ухода из натуральных материалов, созданный с нуля. Проведено исследование, сформулировано позиционирование, разработаны айдентика, упаковка и имиджевые ролики, которые выделяют бренд среди масс-маркета и нишевых марок.',
   idea:'Смелость быть собой: каждая вещь в доме хранит частицу нашей истории',scope:'Бренд с нуля · Упаковка · Видео',
@@ -590,7 +591,7 @@ $('#cases').innerHTML=CASES.map((c,i)=>`
     <div class="ci__idea rv"><span class="lbl">Ключевая идея</span><p>«${c.idea}»</p></div>
     <div class="ci__side rv" style="--d:100ms">
       <div class="ci__task"><span class="lbl">Задача и решение</span><p>${c.task}</p></div>
-      <dl class="ci__meta"><div><dt>Клиент</dt><dd>${c.cl}</dd></div><div><dt>Год</dt><dd>${c.y}</dd></div><div><dt>Объём</dt><dd>${c.scope}</dd></div></dl>
+      <dl class="ci__meta"><div><dt>${c.id==='gentle-monster'?'Формат':'Клиент'}</dt><dd>${c.cl}</dd></div><div><dt>Год</dt><dd>${c.y}</dd></div><div><dt>Объём</dt><dd>${c.scope}</dd></div></dl>
       <a class="btn" href="${href(c)}" data-case="${i}">Смотреть кейс <span class="arr">→</span></a>
     </div>
   </div>
@@ -602,7 +603,7 @@ $('#cases').innerHTML=CASES.map((c,i)=>`
 
 /* кольцо */
 const ringItems=[];CASES.forEach((c,i)=>ringItems.push({c,i,img:c.ring[0]}));CASES.forEach((c,i)=>ringItems.push({c,i,img:c.ring[1]}));
-const ringOrder=[0,7,2,9,4,11,6,1,8,3,10,5].map(k=>ringItems[k]);
+const ringOrder=ringItems.map((_,k)=>ringItems[k%CASES.length+((k%CASES.length+Math.floor(k/CASES.length))%2)*CASES.length]);
 $('#rot').innerHTML=ringOrder.map(r=>`<a class="rc" href="${href(r.c)}" data-case="${r.i}" data-cursor="Открыть" draggable="false">
   <div class="rc__in"><img src="${P(r.c,r.img)}" alt="${r.c.t}" draggable="false" loading="lazy" decoding="async"><div class="rc__t">${r.c.t}</div></div></a>`).join('');
 $('#idxList').innerHTML=CASES.map((c,i)=>`<a class="row" href="${href(c)}" data-case="${i}" data-pv="${i}">
